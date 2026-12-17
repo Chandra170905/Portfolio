@@ -134,6 +134,12 @@
         return client.auth.signOut();
     };
 
+    const updatePassword = async (password) => {
+        const client = getClient();
+        if (!client) return { data: null, error: new Error("Supabase is not configured.") };
+        return client.auth.updateUser({ password: String(password || "") });
+    };
+
     const onAuthStateChange = (callback) => {
         const client = getClient();
         if (!client) {
@@ -269,6 +275,7 @@
         getSession,
         signIn,
         signOut,
+        updatePassword,
         onAuthStateChange,
         isAdminUser,
         fetchContent,

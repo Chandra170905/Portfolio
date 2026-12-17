@@ -837,6 +837,17 @@
                         <div class="toast" id="loginToast" role="status" aria-live="polite">Login successful.
                             Redirecting...</div>
                     </form>
+                    <form class="modal-form" id="passwordRecoveryForm" autocomplete="on" hidden>
+                        <p class="form-hint">Choose a new password for your admin account.</p>
+                        <label for="newAdminPassword">New password</label>
+                        <input id="newAdminPassword" name="new-password" type="password" required minlength="8"
+                            autocomplete="new-password" maxlength="80">
+                        <label for="confirmAdminPassword">Confirm new password</label>
+                        <input id="confirmAdminPassword" name="confirm-password" type="password" required minlength="8"
+                            autocomplete="new-password" maxlength="80">
+                        <button class="btn btn-primary" type="submit">Save New Password</button>
+                        <p class="form-hint" id="passwordRecoveryHint" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
         </section>

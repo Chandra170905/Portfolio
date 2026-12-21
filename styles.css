@@ -588,14 +588,9 @@ a { color: inherit; }
 .section { padding: 96px 0; }
 
 @supports (content-visibility: auto) {
-    #skills,
-    #projects,
-    #certificates,
-    #coding,
-    #experience,
-    #contact {
+    section.section:not(.hero) {
         content-visibility: auto;
-        contain-intrinsic-size: 920px;
+        contain-intrinsic-size: auto 760px;
     }
 }
 

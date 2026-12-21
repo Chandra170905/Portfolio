@@ -2318,6 +2318,8 @@ if (contactForm) {
         }
 
         if (hint) hint.textContent = "Sending message...";
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
 
         try {
             const formData = new FormData(contactForm);
@@ -2327,16 +2329,19 @@ if (contactForm) {
                 body: formData
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success !== false) {
                 window.location.href = new URL("thanks.html", window.location.href).toString();
                 return;
             }
 
             if (hint) {
-                hint.textContent = "Send failed. If this is first use, verify FormSubmit email once and try again.";
+                hint.textContent = result.message || "Message could not be sent. Please try again or email me directly.";
             }
         } catch (error) {
             if (hint) hint.textContent = "Network error. Please try again.";
+        } finally {
+            if (submitButton) submitButton.disabled = false;
         }
     });
 }
@@ -2548,6 +2553,8 @@ if (hireForm) {
             return;
         }
         if (hireFormHint) hireFormHint.textContent = "Sending request...";
+        const submitButton = hireForm.querySelector('button[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
 
         try {
             const formData = new FormData(hireForm);
@@ -2557,7 +2564,8 @@ if (hireForm) {
                 body: formData
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success !== false) {
                 if (hireToast) hireToast.classList.add("show");
                 if (hireFormHint) hireFormHint.textContent = "Request sent successfully.";
                 setTimeout(() => {
@@ -2567,10 +2575,12 @@ if (hireForm) {
             }
 
             if (hireFormHint) {
-                hireFormHint.textContent = "Send failed. If this is first use, verify FormSubmit email once and try again.";
+                hireFormHint.textContent = result.message || "Request could not be sent. Please try again or email me directly.";
             }
         } catch (error) {
             if (hireFormHint) hireFormHint.textContent = "Network error. Please try again.";
+        } finally {
+            if (submitButton) submitButton.disabled = false;
         }
     });
 }

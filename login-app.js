@@ -58,6 +58,7 @@
     };
 
     const bootstrap = async () => {
+        if (recoveryForm) recoveryForm.hidden = true;
         setTheme();
         handleReasonNotice();
 

@@ -2387,7 +2387,7 @@ if (hireMeBtn) {
 if (hireModal) {
     hireModal.addEventListener("click", (event) => {
         const target = event.target;
-        if (target instanceof HTMLElement && target.hasAttribute("data-modal-close")) {
+        if (target instanceof Element && target.closest("[data-modal-close]")) {
             closeHireModal();
         }
     });
